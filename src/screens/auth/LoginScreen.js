@@ -9,7 +9,7 @@ export default function LoginScreen({ navigation }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-
+  
   const handleLogin = () => {
     if (!email.trim()) {
       Alert.alert("Campo pendiente", "Por favor, ingresa tu correo electrónico.");
@@ -21,11 +21,23 @@ export default function LoginScreen({ navigation }) {
       return;
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      Alert.alert("Correo inválido", "Ingresa un correo electrónico válido.");
+      return;
+    }
+
     Alert.alert(
       "Inicio de sesión",
-      "La validación está lista. Más adelante conectaremos el inicio de sesión con el backend."
+      "Acceso de demostración. Aún no se han verificado tus credenciales.",
+      [
+        {
+          text: "Continuar",
+          onPress: () => navigation.getParent()?.navigate("UserApp"),
+        },
+      ]
     );
   };
+
 
   return (
     <SafeAreaView style={styles.container}>

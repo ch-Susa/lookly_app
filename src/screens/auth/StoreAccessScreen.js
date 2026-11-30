@@ -9,7 +9,7 @@ export default function StoreAccessScreen({ navigation }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-
+  
   const handleLogin = () => {
     if (!email.trim()) {
       Alert.alert("Campo pendiente", "Ingresa el correo electrónico de tu tienda.");
@@ -28,7 +28,13 @@ export default function StoreAccessScreen({ navigation }) {
 
     Alert.alert(
       "Acceso de tienda",
-      "La interfaz está lista. Más adelante conectaremos el acceso con el backend."
+      "Acceso de demostración. Aún no se han verificado tus credenciales.",
+      [
+        {
+          text: "Continuar",
+          onPress: () => navigation.getParent()?.navigate("StoreApp"),
+        },
+      ]
     );
   };
 
