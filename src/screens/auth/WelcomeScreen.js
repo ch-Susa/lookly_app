@@ -13,7 +13,6 @@ export default function WelcomeScreen({ navigation }) {
 
       <View style={styles.content}>
 
-        {/* LOGOTIPO */}
         <View style={styles.header}>
           <Text style={styles.logo}>lookly</Text>
           <Text style={styles.tagline}>
@@ -21,7 +20,6 @@ export default function WelcomeScreen({ navigation }) {
           </Text>
         </View>
 
-        {/* PRESENTACIÓN */}
         <View style={styles.hero}>
 
           <View style={styles.heroCard}>
@@ -51,7 +49,6 @@ export default function WelcomeScreen({ navigation }) {
           </View>
         </View>
 
-        {/* ACCIONES */}
         <View style={styles.actions}>
           <Pressable
             style={styles.primaryButton}

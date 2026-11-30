@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import {View, Text, TextInput, StyleSheet, Pressable, StatusBar, ScrollView, Alert,} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -60,7 +59,6 @@ export default function RegisterScreen({ navigation }) {
       "La interfaz está lista. Más adelante conectaremos el registro con el backend."
     );
   };
-
 
   return (
     <SafeAreaView style={styles.container}>

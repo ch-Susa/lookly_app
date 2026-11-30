@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import {View, Text, TextInput, StyleSheet, Pressable, StatusBar, Alert} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -37,7 +36,6 @@ export default function LoginScreen({ navigation }) {
       ]
     );
   };
-
 
   return (
     <SafeAreaView style={styles.container}>
