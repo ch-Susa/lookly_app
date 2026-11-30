@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import {View, Text, StyleSheet, ScrollView, TextInput, Pressable,} from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import colors from "../../constants/colors";
+import { useFavorites } from "../../context/FavoritesContext";
 
 const featuredProducts = [
   {
@@ -56,17 +57,7 @@ const recommendedStores = [
 ];
 
 export default function HomeScreen() {
-   const [favorites, setFavorites] = useState([]); 
-
-   const toggleFavorite = (productId) => {
-    setFavorites((currentFavorites) => {
-        if (currentFavorites.includes(productId)) {
-        return currentFavorites.filter((id) => id !== productId);
-        }
-
-        return [...currentFavorites, productId];
-    });
-    };
+   const { toggleFavorite, isFavorite } = useFavorites();
 
     return (
     <ScrollView
@@ -161,22 +152,18 @@ export default function HomeScreen() {
                 />
 
                 <Pressable
-                style={styles.favoriteButton}
-                onPress={() => toggleFavorite(product.id)}
+                 style={styles.favoriteButton}
+                onPress={() => toggleFavorite(product)}
                 >
-                <Ionicons
-                    name={
-                    favorites.includes(product.id)
-                        ? "heart"
-                        : "heart-outline"
-                    }
-                    size={19}
-                    color={
-                    favorites.includes(product.id)
-                        ? colors.accent
-                        : colors.primary
-                    }
-                />
+                    <Ionicons
+                        name={isFavorite(product.id) ? "heart" : "heart-outline"}
+                        size={19}
+                        color={
+                        isFavorite(product.id)
+                            ? colors.accent
+                            : colors.primary
+                        }
+                    />
                 </Pressable>
             </View>
 
