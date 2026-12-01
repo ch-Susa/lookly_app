@@ -21,6 +21,7 @@ export default function ProfileScreen({ navigation }) {
       title: "Historial de consultas",
       subtitle: "Revisa tus búsquedas anteriores",
       icon: "time-outline",
+      action: () => navigation.navigate("History"),
     },
     {
       id: "favorites",

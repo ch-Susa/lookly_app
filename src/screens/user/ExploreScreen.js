@@ -4,6 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import colors from "../../constants/colors";
 import { useFavorites } from "../../context/FavoritesContext";
 import catalogProducts from "../../data/products";
+import { useHistory } from "../../context/HistoryContext";
 
 const categories = [
   "Todas",
@@ -21,6 +22,7 @@ export default function ExploreScreen({navigation}) {
   const [selectedCategory, setSelectedCategory] = useState("Todas");
 
   const { toggleFavorite, isFavorite } = useFavorites();
+  const { addSearch } = useHistory();
 
   const filteredProducts = products.filter((product) => {
     const matchesSearch = product.name
@@ -59,6 +61,13 @@ export default function ExploreScreen({navigation}) {
           placeholderTextColor={colors.textSecondary}
           value={search}
           onChangeText={setSearch}
+          onSubmitEditing={() => {
+            const query = search.trim();
+
+            if (query) {
+              addSearch({ type: "text", query });
+            }
+          }}
         />
 
         {search.length > 0 && (
