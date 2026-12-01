@@ -3,14 +3,17 @@ import {View, Text, TextInput, StyleSheet, Pressable, StatusBar, ScrollView, Ale
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import colors from "../../constants/colors";
+import { useUser } from "../../context/UserContext";
 
 export default function RegisterScreen({ navigation }) {
+  const { updateUser } = useUser();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   const handleRegister = () => {
     if (!name.trim()) {
@@ -54,9 +57,34 @@ export default function RegisterScreen({ navigation }) {
       return;
     }
 
+    if (!acceptedTerms) {
+      Alert.alert(
+        "Términos y condiciones",
+        "Debes aceptar los términos y condiciones para continuar."
+      );
+      return;
+    }
+
+    updateUser({
+      name: name.trim(),
+      email: email.trim().toLowerCase(),
+      phone: "",
+    });
+
     Alert.alert(
-      "Formulario validado",
-      "La interfaz está lista. Más adelante conectaremos el registro con el backend."
+      "¡Cuenta creada!",
+      "Tu registro de demostración se ha completado correctamente.",
+      [
+        {
+          text: "Continuar",
+          onPress: () => {
+            navigation.getParent()?.reset({
+              index: 0,
+              routes: [{ name: "UserApp" }],
+            });
+          },
+        },
+      ]
     );
   };
 
@@ -154,6 +182,30 @@ export default function RegisterScreen({ navigation }) {
               />
             </Pressable>
           </View>
+
+          <Pressable
+            style={styles.termsContainer}
+            onPress={() => setAcceptedTerms(!acceptedTerms)}
+          >
+            <View
+              style={[
+                styles.checkbox,
+                acceptedTerms && styles.checkboxSelected,
+              ]}
+            >
+              {acceptedTerms && (
+                <Ionicons
+                  name="checkmark"
+                  size={15}
+                  color={colors.white}
+                />
+              )}
+            </View>
+
+            <Text style={styles.termsText}>
+              Acepto los términos y condiciones de LOOKLY.
+            </Text>
+          </Pressable>
 
           <Pressable
             style={styles.registerButton}
@@ -321,5 +373,33 @@ const styles = StyleSheet.create({
     color: colors.secondary,
     fontSize: 12,
     fontWeight: "700",
+  },
+
+  termsContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: 15,
+    gap: 10,
+  },
+
+  checkbox: {
+    width: 21,
+    height: 21,
+    borderRadius: 6,
+    borderWidth: 1.5,
+    borderColor: colors.secondary,
+    backgroundColor: colors.white,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  checkboxSelected: {
+    backgroundColor: colors.secondary,
+  },
+
+  termsText: {
+    flex: 1,
+    fontSize: 12,
+    color: colors.textSecondary,
   },
 });
