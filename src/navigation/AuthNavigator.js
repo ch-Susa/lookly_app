@@ -6,6 +6,7 @@ import LoginScreen from "../screens/auth/LoginScreen";
 import RegisterScreen from "../screens/auth/RegisterScreen";
 import StoreAccessScreen from "../screens/auth/StoreAccessScreen";
 import StoreRegisterScreen from "../screens/auth/StoreRegisterScreen";
+import ForgotPasswordScreen from "../screens/auth/ForgotPasswordScreen";
 
 const Stack = createNativeStackNavigator();
 
@@ -28,6 +29,12 @@ export default function AuthNavigator() {
       />
 
       <Stack.Screen
+        name="ForgotPassword"
+        component={ForgotPasswordScreen}
+        options={{ headerShown: false }}
+      />
+
+      <Stack.Screen
         name="Register"
         component={RegisterScreen}
       />
@@ -41,6 +48,7 @@ export default function AuthNavigator() {
         name="StoreRegister"
         component={StoreRegisterScreen}
       />
+
     </Stack.Navigator>
   );
 }

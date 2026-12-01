@@ -104,7 +104,10 @@ export default function LoginScreen({ navigation }) {
             </Pressable>
           </View>
 
-          <Pressable style={styles.forgotButton}>
+          <Pressable
+            style={styles.forgotButton}
+            onPress={() => navigation.navigate("ForgotPassword")}
+          >
             <Text style={styles.forgotText}>
               ¿Olvidaste tu contraseña?
             </Text>
