@@ -3,37 +3,9 @@ import {View, Text, StyleSheet, ScrollView, TextInput, Pressable,} from "react-n
 import { Ionicons } from "@expo/vector-icons";
 import colors from "../../constants/colors";
 import { useFavorites } from "../../context/FavoritesContext";
+import products from "../../data/products";
 
-const featuredProducts = [
-  {
-    id: "1",
-    name: "Camiseta básica oversize",
-    price: "$45.000",
-    store: "Urban Style",
-    icon: "shirt-outline",
-  },
-  {
-    id: "2",
-    name: "Bolso casual",
-    price: "$68.000",
-    store: "Moda Nova",
-    icon: "bag-outline",
-  },
-  {
-    id: "3",
-    name: "Chaqueta urbana",
-    price: "$120.000",
-    store: "Street Wear",
-    icon: "shirt-outline",
-  },
-  {
-    id: "4",
-    name: "Tenis deportivos",
-    price: "$95.000",
-    store: "Active Shop",
-    icon: "footsteps-outline",
-  },
-];
+const featuredProducts = products.slice(0, 4);
 
 const recommendedStores = [
   {
@@ -56,7 +28,7 @@ const recommendedStores = [
   },
 ];
 
-export default function HomeScreen() {
+export default function HomeScreen({navigation}) {
    const { toggleFavorite, isFavorite } = useFavorites();
 
     return (
@@ -66,7 +38,6 @@ export default function HomeScreen() {
       showsVerticalScrollIndicator={false}
       nestedScrollEnabled={true}
     >
-      {/* Encabezado */}
       <View style={styles.header}>
         <View>
           <Text style={styles.logo}>lookly</Text>
@@ -144,27 +115,19 @@ export default function HomeScreen() {
         <View style={styles.productsGrid}>
         {featuredProducts.map((product) => (
             <View key={product.id} style={styles.productCard}>
+            <Pressable
+            onPress={() =>
+                navigation.navigate("ProductDetail", {
+                product: product,
+                })
+            }
+            >
             <View style={styles.productImage}>
                 <Ionicons
                 name={product.icon}
                 size={42}
                 color={colors.secondary}
                 />
-
-                <Pressable
-                 style={styles.favoriteButton}
-                onPress={() => toggleFavorite(product)}
-                >
-                    <Ionicons
-                        name={isFavorite(product.id) ? "heart" : "heart-outline"}
-                        size={19}
-                        color={
-                        isFavorite(product.id)
-                            ? colors.accent
-                            : colors.primary
-                        }
-                    />
-                </Pressable>
             </View>
 
             <View style={styles.productInfo}>
@@ -180,6 +143,23 @@ export default function HomeScreen() {
                 {product.store}
                 </Text>
             </View>
+            </Pressable>
+
+            <Pressable
+            style={styles.favoriteButton}
+            onPress={() => toggleFavorite(product)}
+            >
+            <Ionicons
+                name={isFavorite(product.id) ? "heart" : "heart-outline"}
+                size={19}
+                color={
+                isFavorite(product.id)
+                    ? colors.accent
+                    : colors.primary
+                }
+            />
+            </Pressable>
+
             </View>
         ))}
         </View>
