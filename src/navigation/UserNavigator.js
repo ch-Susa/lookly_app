@@ -5,6 +5,7 @@ import UserTabNavigator from "./UserTabNavigator";
 import ProductDetailScreen from "../screens/user/ProductDetailScreen";
 import StoreDetailScreen from "../screens/user/StoreDetailScreen";
 import StoreProductsScreen from "../screens/user/StoreProductsScreen";
+import EditProfileScreen from "../screens/user/EditProfileScreen";
 
 const Stack = createNativeStackNavigator();
 
@@ -30,6 +31,12 @@ export default function UserNavigator() {
         name="StoreProducts"
         component={StoreProductsScreen}
       />
+
+      <Stack.Screen
+        name="EditProfile"
+        component={EditProfileScreen}
+      />
+
     </Stack.Navigator>
   );
 }
