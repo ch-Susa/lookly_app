@@ -3,6 +3,8 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import UserTabNavigator from "./UserTabNavigator";
 import ProductDetailScreen from "../screens/user/ProductDetailScreen";
+import StoreDetailScreen from "../screens/user/StoreDetailScreen";
+import StoreProductsScreen from "../screens/user/StoreProductsScreen";
 
 const Stack = createNativeStackNavigator();
 
@@ -17,6 +19,16 @@ export default function UserNavigator() {
       <Stack.Screen
         name="ProductDetail"
         component={ProductDetailScreen}
+      />
+
+      <Stack.Screen
+        name="StoreDetail"
+        component={StoreDetailScreen}
+      />
+
+      <Stack.Screen
+        name="StoreProducts"
+        component={StoreProductsScreen}
       />
     </Stack.Navigator>
   );

@@ -97,7 +97,9 @@ export default function ProductDetailScreen({ route, navigation }) {
         <Pressable
           style={styles.storeButton}
           onPress={() =>
-            alert("Próximamente podrás consultar más información de la tienda.")
+            navigation.navigate("StoreDetail", {
+                storeName: product.store,
+            })
           }
         >
           <Ionicons
