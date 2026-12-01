@@ -7,6 +7,7 @@ import StoreDetailScreen from "../screens/user/StoreDetailScreen";
 import StoreProductsScreen from "../screens/user/StoreProductsScreen";
 import EditProfileScreen from "../screens/user/EditProfileScreen";
 import HistoryScreen from "../screens/user/HistoryScreen";
+import SettingsScreen from "../screens/user/SettingsScreen";
 
 const Stack = createNativeStackNavigator();
 
@@ -41,6 +42,12 @@ export default function UserNavigator() {
       <Stack.Screen
         name="History"
         component={HistoryScreen}
+        options={{ headerShown: false }}
+      />
+
+      <Stack.Screen
+        name="Settings"
+        component={SettingsScreen}
         options={{ headerShown: false }}
       />
 

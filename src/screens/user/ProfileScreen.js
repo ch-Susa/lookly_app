@@ -1,12 +1,35 @@
 
 import React from "react";
-import {View, Text, StyleSheet, ScrollView, Pressable,} from "react-native";
+import {View, Text, StyleSheet, ScrollView, Pressable, Alert,} from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import colors from "../../constants/colors";
 import { useUser } from "../../context/UserContext";
 
 export default function ProfileScreen({ navigation }) {
   const { user } = useUser();
+
+  const handleLogout = () => {
+  Alert.alert(
+    "Cerrar sesión",
+    "¿Estás seguro de que deseas cerrar tu sesión?",
+    [
+      {
+        text: "Cancelar",
+        style: "cancel",
+      },
+      {
+        text: "Cerrar sesión",
+        style: "destructive",
+        onPress: () => {
+          navigation.getParent()?.reset({
+            index: 0,
+            routes: [{ name: "Auth" }],
+          });
+        },
+      },
+    ]
+  );
+};
 
   const menuOptions = [
     {
@@ -35,6 +58,7 @@ export default function ProfileScreen({ navigation }) {
       title: "Configuración",
       subtitle: "Preferencias de tu cuenta",
       icon: "settings-outline",
+      action: () => navigation.navigate("Settings"),
     },
   ];
 
@@ -108,9 +132,7 @@ export default function ProfileScreen({ navigation }) {
 
       <Pressable
         style={styles.logoutButton}
-        onPress={() =>
-          alert("La función de cerrar sesión estará disponible próximamente.")
-        }
+        onPress={handleLogout}
       >
         <Ionicons
           name="log-out-outline"
